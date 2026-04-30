@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal institucional del Instituto Tecnológico Futuro Digital">
+  <title>Portal del Instituto Tecnológico</title>
+</head>
+<body>
+
+  <header>
+    <h1>Instituto Tecnológico Futuro Digital</h1>
+    <p>Portal institucional de información académica, noticias y contacto</p>
+  </header>
+
+  <nav aria-label="Menú principal">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#noticias">Noticias</a></li>
+      <li><a href="#carreras">Carreras</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#pie">Ir al pie de página</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="inicio">
+      <h2>Bienvenida</h2>
+      <p>
+        Bienvenidos al portal del Instituto Tecnológico Futuro Digital. Este espacio
+        ha sido diseñado para brindar información académica, institucional y de contacto
+        a estudiantes, docentes y visitantes.
+      </p>
+
+      <figure>
+        <img src="imagenes/1.png" alt="Imagen referencial del instituto" width="600">
+        <figcaption>Vista referencial del portal institucional.</figcaption>
+      </figure>
+    </section>
+
+    <section id="noticias">
+      <h2>Noticias institucionales</h2>
+
+      <article>
+        <h3>Inicio del ciclo académico 2026-I</h3>
+        <p>
+          El instituto dio inicio al nuevo ciclo académico con actividades de bienvenida,
+          orientación y presentación de docentes en las diferentes carreras profesionales.
+        </p>
+        <p><a href="#contacto">Solicitar más información</a></p>
+      </article>
+
+      <article>
+        <h3>Convocatoria a feria tecnológica</h3>
+        <p>
+          Los estudiantes participarán en una feria tecnológica donde presentarán proyectos
+          relacionados con desarrollo web, bases de datos y soluciones digitales.
+        </p>
+        <p><a href="#carreras">Ver carreras disponibles</a></p>
+      </article>
+    </section>
+
+    <section id="carreras">
+      <h2>Carreras profesionales</h2>
+
+      <p>El instituto ofrece las siguientes especialidades:</p>
+
+      <ul>
+        <li>Desarrollo de Sistemas de Información</li>
+        <li>Diseño y Programación Web</li>
+        <li>Administración de Redes y Soporte</li>
+        <li>Marketing Digital</li>
+      </ul>
+
+      <h3>Horario referencial por carrera</h3>
+      <table border="1">
+        <caption>Tabla informativa de horarios</caption>
+        <thead>
+          <tr>
+            <th>Carrera</th>
+            <th>Turno</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Desarrollo de Sistemas</td>
+            <td>Mañana</td>
+            <td>3 años</td>
+          </tr>
+          <tr>
+            <td>Programación Web</td>
+            <td>Tarde</td>
+            <td>3 años</td>
+          </tr>
+          <tr>
+            <td>Redes y Soporte</td>
+            <td>Noche</td>
+            <td>3 años</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside>
+      <h2>Avisos importantes</h2>
+      <p>
+        Las matrículas del periodo 2026-I continúan abiertas hasta fin de mes.
+      </p>
+      <p>
+        Revisar constantemente el campus virtual para acceder a comunicados oficiales
+        y materiales de estudio.
+      </p>
+    </aside>
+
+    <section id="contacto">
+      <h2>Formulario de contacto</h2>
+
+      <form id="formularioContacto">
+        <fieldset>
+          <legend>Enviar consulta al instituto</legend>
+
+          <p>
+            <label for="nombre">Nombre completo:</label><br>
+            <input type="text" id="nombre" name="nombre" required>
+          </p>
+
+          <p>
+            <label for="correo">Correo electrónico:</label><br>
+            <input type="email" id="correo" name="correo" required>
+          </p>
+
+          <p>
+            <label for="carrera">Carrera de interés:</label><br>
+            <select id="carrera" name="carrera">
+              <option value="sistemas">Desarrollo de Sistemas</option>
+              <option value="web">Programación Web</option>
+              <option value="redes">Redes y Soporte</option>
+              <option value="marketing">Marketing Digital</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="mensaje">Mensaje:</label><br>
+            <textarea id="mensaje" name="mensaje" rows="5" cols="40" placeholder="Escriba su consulta aquí"></textarea>
+          </p>
+
+          <p id="mensaje-exito" style="display:none; color:green; font-weight:bold;">
+            ✓ Formulario guardado exitosamente
+          </p>
+
+          <p>
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpiar</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer id="pie">
+    <p>Instituto Tecnológico Futuro Digital</p>
+    <p>Dirección: Av. Educación 123 - Lima</p>
+    <p>Correo: informes@instituto.edu.pe</p>
+    <p>&copy; 2026 Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Obtener el formulario
+    const formulario = document.getElementById('formularioContacto');
+    const mensajeExito = document.getElementById('mensaje-exito');
+
+    // Cargar datos guardados al abrir la página
+    window.addEventListener('load', function() {
+      const datosGuardados = localStorage.getItem('datosContacto');
+      if (datosGuardados) {
+        const datos = JSON.parse(datosGuardados);
+        document.getElementById('nombre').value = datos.nombre || '';
+        document.getElementById('correo').value = datos.correo || '';
+        document.getElementById('carrera').value = datos.carrera || '';
+        document.getElementById('mensaje').value = datos.mensaje || '';
+      }
+    });
+
+    // Guardar datos cuando se envía el formulario
+    formulario.addEventListener('submit', function(e) {
+      e.preventDefault(); // Evitar recarga de página
+
+      // Obtener datos del formulario
+      const datos = {
+        nombre: document.getElementById('nombre').value,
+        correo: document.getElementById('correo').value,
+        carrera: document.getElementById('carrera').value,
+        mensaje: document.getElementById('mensaje').value,
+        fecha: new Date().toLocaleString('es-ES')
+      };
+
+      // Guardar en localStorage
+      localStorage.setItem('datosContacto', JSON.stringify(datos));
+
+      // Mostrar mensaje de éxito
+      mensajeExito.style.display = 'block';
+      setTimeout(function() {
+        mensajeExito.style.display = 'none';
+      }, 3000);
+
+      console.log('Datos guardados:', datos);
+    });
+  </script>
+
+</body>
+</html>
